@@ -1,0 +1,26 @@
+@page "/binding"
+@rendermode InteractiveServer
+
+<PageTitle>Binding</PageTitle>
+
+<h1 style="font-size: 2rem;">Binding</h1>
+
+<!-- ONE-WAY: a C# field flows out to the UI. The UI cannot change it back. -->
+<h3 style="font-size: 1.5rem;">One-way (C# → UI)</h3>
+<p style="font-size: 1.5rem;">The name is currently: <strong>@name</strong></p>
+
+<!-- TWO-WAY: @bind keeps the field and the input in sync, both directions.
+     @bind:event="oninput" updates on every keystroke instead of on blur. -->
+<h3 style="font-size: 1.5rem;">Two-way (UI ↔ C#)</h3>
+<input style="font-size: 1.5rem; padding: 8px;" @bind="name" @bind:event="oninput" />
+<p style="font-size: 2rem;">Hello, @name!</p>
+
+@code {
+    private string name = "world";
+}
+
+@* PRESENTER-CUT — nothing below this line is shown in the code panels *@
+<hr style="margin: 2.5rem 0;" />
+<SourceView Title="BindingDemo.razor — what you write"
+            Path="Components/Pages/BindingDemo.razor"
+            Highlight="bind=, name is currently" />

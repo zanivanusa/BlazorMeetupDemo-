@@ -1,0 +1,37 @@
+@page "/should-render"
+@* prerender:false so the render counter starts cleanly at 1 *@
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+
+<PageTitle>ShouldRender</PageTitle>
+
+<h1 style="font-size: 2rem;">Controlling re-renders with ShouldRender</h1>
+
+@* This line runs on every render, so it tracks how many renders actually happened. *@
+@{ renderCount++; }
+
+<p style="font-size: 1.5rem;">Count: <strong>@count</strong></p>
+<p style="font-size: 1.5rem;">Rendered <strong>@renderCount</strong> time(s)</p>
+
+<button style="padding: 12px 24px; font-size: 1.25rem; margin-right: 0.5rem;" @onclick="() => count++">+1</button>
+<button style="padding: 12px 24px; font-size: 1.25rem; margin-right: 0.5rem;" @onclick="() => renderingPaused = true">Pause renders</button>
+<button style="padding: 12px 24px; font-size: 1.25rem;" @onclick="() => renderingPaused = false">Resume renders</button>
+
+<p style="font-size: 1.1rem; color: #555; margin-top: 1rem;">
+    Pause, then click +1 a few times: the real count keeps changing, but the render count
+    freezes — the UI won't update until you Resume.
+</p>
+
+@code {
+    private int count;
+    private int renderCount;
+    private bool renderingPaused;
+
+    // Blazor calls this before every render. Return false to skip the render entirely.
+    protected override bool ShouldRender() => !renderingPaused;
+}
+
+@* PRESENTER-CUT — nothing below this line is shown in the code panels *@
+<hr style="margin: 2.5rem 0;" />
+<SourceView Title="ShouldRenderDemo.razor"
+            Path="Components/Pages/ShouldRenderDemo.razor"
+            Highlight="ShouldRender, renderingPaused" />

@@ -1,0 +1,19 @@
+<div style="border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin: 0.5rem; display: inline-block; min-width: 220px; vertical-align: top;">
+    <h3 style="font-size: 1.5rem; margin-top: 0;">@Label</h3>
+
+    <p style="font-size: 1.5rem;">Current count: @count</p>
+
+    <button style="padding: 12px 24px; font-size: 1.25rem;" @onclick="Increment">+@Step</button>
+</div>
+
+@code {
+    // Parameter: how much each click adds to THIS card's count.
+    [Parameter] public int Step { get; set; } = 1;
+
+    // Parameter: the heading shown at the top of the card.
+    [Parameter] public string Label { get; set; } = "Counter";
+
+    private int count = 0;
+
+    private void Increment() => count += Step;
+}

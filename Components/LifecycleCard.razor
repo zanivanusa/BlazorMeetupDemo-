@@ -1,0 +1,38 @@
+<div style="border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin: 0.5rem; display: inline-block; min-width: 280px; vertical-align: top;">
+    @* This runs during every render, so it counts how many times this card has rendered. *@
+    @{ renderCount++; }
+
+    <h3 style="font-size: 1.5rem; margin-top: 0;">@Title</h3>
+
+    <p style="font-size: 1.25rem;">Parameter value: <strong>@Value</strong></p>
+    <p style="font-size: 1.25rem;">Rendered <strong>@renderCount</strong> time(s)</p>
+
+    <button style="padding: 10px 20px; font-size: 1.1rem;" @onclick="() => localClicks++">
+        My own button (@localClicks)
+    </button>
+
+    <ol style="font-size: 0.95rem; margin-top: 0.75rem;">
+        @foreach (var entry in log)
+        {
+            <li>@entry</li>
+        }
+    </ol>
+</div>
+
+@code {
+    // Parameter: a value pushed in by the parent. Changing it re-fires OnParametersSet.
+    [Parameter] public int Value { get; set; }
+
+    // Parameter: the heading shown at the top of the card.
+    [Parameter] public string Title { get; set; } = "Card";
+
+    private int renderCount;
+    private int localClicks;
+    private readonly List<string> log = new();
+
+    // Runs once when the component is first created.
+    protected override void OnInitialized() => log.Add("OnInitialized (once)");
+
+    // Runs every time a parameter is set — on first load and on every parameter change.
+    protected override void OnParametersSet() => log.Add($"OnParametersSet (Value = {Value})");
+}

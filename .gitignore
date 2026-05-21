@@ -1,0 +1,10 @@
+# Build output
+bin/
+obj/
+
+# Source-generator files emitted to disk (regenerated on every build)
+Generated/
+
+# IDE / user-specific
+.vs/
+*.user

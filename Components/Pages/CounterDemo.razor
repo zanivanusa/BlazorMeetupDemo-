@@ -1,0 +1,31 @@
+@page "/counter-demo"
+@rendermode InteractiveServer
+
+<PageTitle>Counter</PageTitle>
+
+<h3 style="font-size: 2rem;">Counter</h3>
+
+<p style="font-size: 1.5rem;">Current count: @count</p>
+
+<button style="padding: 12px 24px; font-size: 1.25rem;" @onclick="Increment">+1</button>
+
+@code {
+    private int count = 0;
+
+    private void Increment() => count++;
+}
+
+<hr style="margin: 2.5rem 0;" />
+<div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-start;">
+    <div style="flex:1 1 460px; min-width:0;">
+        <SourceView Title="CounterDemo.razor — what you write"
+                    Path="Components/Pages/CounterDemo.razor"
+                    Highlight="onclick=, private int count, Increment" />
+    </div>
+    <div style="flex:1 1 460px; min-width:0;">
+        <SourceView Title="…compiles into this C# class"
+                    Path="Generated/Microsoft.CodeAnalysis.Razor.Compiler/Microsoft.NET.Sdk.Razor.SourceGenerators.RazorSourceGenerator/Components_Pages_CounterDemo_razor.g.cs"
+                    Generated="true"
+                    Highlight="class CounterDemo : ComponentBase, BuildRenderTree, AddContent(8, onclick" />
+    </div>
+</div>

@@ -1,0 +1,27 @@
+@page "/counter-parameters"
+@rendermode InteractiveServer
+
+<PageTitle>Counter parameters</PageTitle>
+
+<h1 style="font-size: 2rem;">Counters with parameters</h1>
+
+<p style="font-size: 1.25rem;">Same component, three configurations — each keeps its own independent state.</p>
+
+<CounterCard Label="Small steps" Step="1" />
+<CounterCard Label="Medium steps" Step="5" />
+<CounterCard Label="Big steps" Step="100" />
+
+@* PRESENTER-CUT — nothing below this line is shown in the code panels *@
+<hr style="margin: 2.5rem 0;" />
+<div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-start;">
+    <div style="flex:1 1 460px; min-width:0;">
+        <SourceView Title="CounterCard.razor — the reusable component"
+                    Path="Components/CounterCard.razor"
+                    Highlight="[Parameter], count += Step" />
+    </div>
+    <div style="flex:1 1 460px; min-width:0;">
+        <SourceView Title="CounterParameters.razor — uses it three times"
+                    Path="Components/Pages/CounterParameters.razor"
+                    Highlight="CounterCard" />
+    </div>
+</div>
